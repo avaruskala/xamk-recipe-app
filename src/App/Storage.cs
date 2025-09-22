@@ -6,8 +6,8 @@ namespace MyApp
     {
         const string Filename = "recipes.json";
 
-        public bool Introduction = true;
-        public List<Recipe> Recipes = [];
+        public bool Introduction { get; set; } = true;
+        public List<Recipe> Recipes { get; set; } = [];
 
         public Storage() { }
 
