@@ -1,6 +1,6 @@
-namespace MyApp
+namespace RecipeApp.Models
 {
-    enum Dish
+    public enum Dish
     {
         Pääruoka = 0,
         Jälkiruoka = 1,
