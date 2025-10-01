@@ -12,20 +12,19 @@ namespace Widget
         /// </summary>
         public void SetNumbered(bool numbered) => _numbered = numbered;
 
-        public static string[] Run(string title, string prompt, bool numbered = false)
+        public string[] Run(bool numbered = false)
         {
-            ListInput input = new(title, prompt);
-            input.SetNumbered(numbered);
+            SetNumbered(numbered);
             bool exit = false;
 
             while (!exit)
             {
-                input.Draw();
-                exit = !input.Prompt();
+                Draw();
+                exit = !Prompt();
             }
 
             Console.Clear();
-            return [.. input._values];
+            return [.. _values];
         }
 
         /// <summary>

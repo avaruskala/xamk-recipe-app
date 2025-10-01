@@ -6,9 +6,8 @@
     /// <param name="values">Values to select from.</param>
     public class SelectMenu(string[] values, string title) : ListMenu(values, title)
     {
-        public static int? Run(string[] values, string title)
+        public int? Run()
         {
-            SelectMenu list = new(values, title);
             bool exit = false;
             int? value = null;
 
@@ -16,7 +15,7 @@
 
             while (!exit)
             {
-                list.Draw();
+                Draw();
 
                 ConsoleKeyInfo keyInfo = Console.ReadKey();
 
@@ -27,13 +26,13 @@
                 {
                     case ConsoleKey.Enter:
                     case ConsoleKey.L:
-                        value = list.SelectedIndex;
+                        value = SelectedIndex;
                         goto SelectExit;
                     case ConsoleKey.Escape:
                     case ConsoleKey.H:
                         goto SelectExit;
                     default:
-                        list.HandleKey(keyInfo);
+                        HandleKey(keyInfo);
                         break;
                 }
             }

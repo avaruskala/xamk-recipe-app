@@ -42,9 +42,8 @@ namespace Widget
         /// <returns>
         /// User selected value as <see langword="string"/>.
         /// </returns>
-        public static string? Run(string title, Func<string, string[]> search)
+        public string? Run()
         {
-            Search widget = new(title, search);
             bool exit = false;
             string? value = null;
             bool control;
@@ -53,7 +52,7 @@ namespace Widget
 
             while (!exit)
             {
-                widget.Draw();
+                Draw();
                 ConsoleKeyInfo keyInfo = Console.ReadKey();
 
                 exit = keyInfo.Key == ConsoleKey.Escape;
@@ -63,9 +62,9 @@ namespace Widget
                 {
                     case ConsoleKey.Enter:
                     case ConsoleKey.L when control:
-                        if (widget.Values.Length > 0 && widget.SelectedIndex <= widget.Values.Length)
+                        if (Values.Length > 0 && SelectedIndex <= Values.Length)
                         {
-                            value = widget.Values[widget.SelectedIndex];
+                            value = Values[SelectedIndex];
                             goto SelectExit;
                         }
                         break;
@@ -73,7 +72,7 @@ namespace Widget
                     case ConsoleKey.H when control:
                         goto SelectExit;
                     default:
-                        widget.HandleKey(keyInfo);
+                        HandleKey(keyInfo);
                         break;
                 }
             }

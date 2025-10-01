@@ -4,16 +4,21 @@ namespace Widget
     {
         private readonly HashSet<int> _selected = [];
 
-        public static int[]? Run(string[] values, string title)
+        /// <summary>
+        /// Run component and display it to user.
+        /// </summary>
+        /// <returns>
+        /// Array of selected values by index.
+        /// </returns>
+        public int[]? Run()
         {
-            MultiSelect list = new(values, title);
             bool exit = false;
 
             Console.CursorVisible = false;
 
             while (!exit)
             {
-                list.Draw();
+                Draw();
                 ConsoleKeyInfo keyInfo = Console.ReadKey();
 
                 exit = keyInfo.Key == ConsoleKey.Enter;
@@ -24,13 +29,13 @@ namespace Widget
                 }
                 else if (!exit)
                 {
-                    list.HandleKey(keyInfo);
+                    HandleKey(keyInfo);
                 }
             }
 
             Console.CursorVisible = true;
             Console.Clear();
-            return [.. list._selected];
+            return [.. _selected];
         }
 
         internal override void PrintLine(uint index)
